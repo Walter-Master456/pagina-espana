@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>España | Cultura, Historia y Fútbol</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+:root {
+  --rojo: #AA151B;
+  --oro: #F1BF00;
+  --crema: #FDF8F0;
+  --carbon: #1A1A1A;
+  --gris: #5A5A5A;
+  --blanco: #FFFFFF;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--crema);
+  color: var(--carbon);
+  line-height: 1.75;
+}
+
+/* ── HEADER ── */
+header {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--rojo) 0%, #7a0e12 40%, #1A1A1A 100%);
+  padding: 40px 20px;
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('bandera.jpg') center/cover no-repeat;
+  opacity: 0.08;
+}
+
+.header-badge {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--oro);
+  margin-bottom: 20px;
+  position: relative;
+}
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(60px, 12vw, 120px);
+  font-weight: 900;
+  color: var(--blanco);
+  line-height: 1;
+  position: relative;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.4);
+}
+
+header h1 span {
+  color: var(--oro);
+}
+
+.header-sub {
+  font-size: 18px;
+  color: rgba(255,255,255,0.7);
+  margin-top: 20px;
+  letter-spacing: 2px;
+  position: relative;
+}
+
+.header-divider {
+  width: 60px;
+  height: 3px;
+  background: var(--oro);
+  margin: 30px auto;
+  position: relative;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.5);
+  font-size: 13px;
+  letter-spacing: 2px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ── NAV ── */
+nav {
+  background: var(--carbon);
+  padding: 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  border-bottom: 2px solid var(--rojo);
+}
+
+nav a {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  padding: 18px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: color 0.25s, border-bottom 0.25s;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+}
+
+nav a:hover {
+  color: var(--oro);
+  border-bottom-color: var(--oro);
+}
+
+/* ── LAYOUT ── */
+.container {
+  width: 90%;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+section {
+  background: var(--blanco);
+  margin: 40px 0;
+  padding: 50px 45px;
+  border-radius: 4px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  border-top: 4px solid var(--rojo);
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--oro);
+  margin-bottom: 10px;
+  display: block;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--rojo);
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 25px;
+}
+
+p {
+  font-size: 17px;
+  color: var(--gris);
+  margin-bottom: 18px;
+}
+
+/* ── IMÁGENES ── */
+.img-wrap {
+  overflow: hidden;
+  border-radius: 4px;
+  margin: 25px 0;
+}
+
+.img-wrap img {
+  width: 100%;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.img-wrap:hover img {
+  transform: scale(1.04);
+}
+
+.img-caption {
+  font-size: 13px;
+  color: #999;
+  text-align: center;
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* ── GRID 2 COLS ── */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin: 25px 0;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--crema);
+  border-radius: 4px;
+  padding: 25px;
+  border-left: 3px solid var(--rojo);
+}
+
+.card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--rojo);
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 15px;
+  margin: 0;
+}
+
+/* ── STAT BAR (fútbol) ── */
+.stat {
+  margin: 12px 0;
+}
+
+.stat-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: var(--carbon);
+}
+
+.stat-bar {
+  height: 6px;
+  background: #eee;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.stat-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--rojo), var(--oro));
+  border-radius: 3px;
+  transition: width 1.2s ease;
+}
+
+/* ── BOTÓN ── */
+.boton {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 13px 28px;
+  background: var(--rojo);
+  color: white;
+  text-decoration: none;
+  border-radius: 3px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: background 0.25s, color 0.25s;
+}
+
+.boton:hover {
+  background: var(--oro);
+  color: var(--carbon);
+}
+
+/* ── VIDEO ── */
+.video-wrap {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  margin: 25px 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.video-wrap iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border: 0;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--carbon);
+  color: rgba(255,255,255,0.6);
+  text-align: center;
+  padding: 40px 20px;
+  margin-top: 40px;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+footer span {
+  color: var(--oro);
+}
+
+/* ── ANIMACIONES DE ENTRADA ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(170,21,27,0.3); }
+  50%       { box-shadow: 0 0 20px 6px rgba(170,21,27,0.15); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes headerTextIn {
+  0%   { opacity:0; letter-spacing: 20px; }
+  100% { opacity:1; letter-spacing: normal; }
+}
+
+@keyframes dividerGrow {
+  from { width: 0; }
+  to   { width: 60px; }
+}
+
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Header animado */
+.header-badge  { animation: fadeIn 0.8s ease forwards; }
+header h1      { animation: headerTextIn 1.2s ease forwards; }
+.header-divider{ animation: dividerGrow 0.8s 0.5s ease both; }
+.header-sub    { animation: fadeUp 1s 0.6s ease both; }
+.scroll-hint   { animation: bounce 2s 1.5s infinite; }
+
+/* Partículas decorativas en el header */
+header::after {
+  content: '★ ★ ★';
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--oro);
+  font-size: 12px;
+  letter-spacing: 10px;
+  opacity: 0.5;
+  animation: fadeIn 2s 1s both;
+}
+
+/* ── SECCIONES CON REVEAL AL SCROLL ── */
+section {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.7s ease, transform 0.7s ease,
+              box-shadow 0.3s ease;
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sombra mejorada en hover de sección */
+section:hover {
+  box-shadow: 0 12px 40px rgba(170,21,27,0.12),
+              0 4px 16px rgba(0,0,0,0.08);
+}
+
+/* ── SOMBRAS ENRIQUECIDAS ── */
+section {
+  box-shadow: 0 4px 6px rgba(0,0,0,0.04),
+              0 10px 25px rgba(0,0,0,0.07),
+              0 2px 0 0 var(--rojo) inset;
+}
+
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(170,21,27,0.15);
+}
+
+/* ── BOTÓN CON EFECTO SHIMMER ── */
+.boton {
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s, color 0.3s, transform 0.2s, box-shadow 0.3s;
+  box-shadow: 0 4px 14px rgba(170,21,27,0.35);
+}
+
+.boton::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.25), transparent);
+  transition: left 0.5s ease;
+}
+
+.boton:hover::after { left: 160%; }
+
+.boton:hover {
+  background: var(--oro);
+  color: var(--carbon);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(241,191,0,0.4);
+}
+
+.boton:active { transform: translateY(0); }
+
+/* ── NAV CON SOMBRA ── */
+nav {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* ── IMÁGENES CON SOMBRA ── */
+.img-wrap {
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  transition: box-shadow 0.4s ease;
+}
+
+.img-wrap:hover {
+  box-shadow: 0 16px 45px rgba(0,0,0,0.22);
+}
+
+/* ── QA CON ANIMACIÓN ── */
+.qa {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 2px 2px 10px rgba(0,0,0,0.04);
+}
+
+.qa:hover {
+  transform: translateX(6px);
+  box-shadow: 4px 4px 18px rgba(241,191,0,0.15);
+}
+
+/* ── BARRA DE STATS ANIMADA ── */
+.stat-fill {
+  width: 0 !important;
+  transition: width 1.4s cubic-bezier(.4,0,.2,1);
+}
+
+.stat-fill.animated {
+  width: var(--target-width) !important;
+}
+
+/* ── LÍNEA DECORATIVA BAJO h2 ── */
+h2::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--rojo), var(--oro));
+  margin-top: 12px;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+section:hover h2::after { width: 100px; }
+
+/* ── FOOTER CON BORDE SUPERIOR DORADO ── */
+footer {
+  border-top: 3px solid var(--rojo);
+  position: relative;
+}
+
+footer::before {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: var(--oro);
+  margin: 0 auto 20px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  nav { flex-wrap: wrap; }
+  nav a { padding: 12px 12px; font-size: 11px; }
+  section { padding: 30px 20px; }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="inicio">
+  <p class="header-badge">Página educativa</p>
+  <h1>ES<span>PA</span>ÑA</h1>
+  <div class="header-divider"></div>
+  <p class="header-sub">Historia · Cultura · Fútbol · Entrevista</p>
+  <div class="scroll-hint">↓ desplaza para explorar</div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <a href="#ubicacion">Ubicación</a>
+  <a href="#historia">Historia</a>
+  <a href="#cultura">Cultura</a>
+  <a href="#futbol">Fútbol</a>
+  <a href="#video">Video</a>
+</nav>
+
+<div class="container">
+
+  <!-- UBICACIÓN -->
+  <section id="ubicacion">
+    <span class="section-label">Geografía</span>
+    <h2>Ubicación de España</h2>
+    <p>España se encuentra en el suroeste de Europa y ocupa la mayor parte de la península ibérica. Limita al oeste con Portugal, al norte con Francia y el Principado de Andorra, y está bañada por el mar Mediterráneo al este y el océano Atlántico al norte y al suroeste.</p>
+    <p>Su capital es <strong>Madrid</strong>, situada en el centro geográfico del país. España es uno de los países más visitados del mundo, con más de 85 millones de turistas al año, gracias a su diversidad de paisajes, clima mediterráneo y riqueza cultural.</p>
+    <div class="img-wrap">
+      <img src="mapa.jpg" alt="Mapa de España en Europa">
+    </div>
+    <p class="img-caption">Mapa de España en la Península Ibérica — Europa Occidental</p>
+    <a class="boton" href="#historia">Conocer la historia ↓</a>
+  </section>
+
+  <!-- HISTORIA -->
+  <section id="historia">
+    <span class="section-label">A través del tiempo</span>
+    <h2>Historia de España</h2>
+    <p>La historia de España es una de las más ricas y complejas de Europa. Sus territorios fueron habitados desde la prehistoria y pasaron por civilizaciones como los iberos, celtas, fenicios, griegos y romanos. La <strong>dominación romana</strong> (218 a.C. – siglo V d.C.) dejó una huella profunda en el idioma, el derecho y la cultura.</p>
+    <p>Entre los siglos VIII y XV, gran parte de la península estuvo bajo dominio musulmán, período conocido como <strong>Al-Ándalus</strong>, que aportó avances en ciencia, arquitectura y filosofía. La <strong>Reconquista</strong> culminó en 1492 con la toma de Granada por los Reyes Católicos, Isabel I y Fernando II.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>🏛️ Imperio Español</h3>
+        <p>Siglos XVI y XVII. España dominó el mayor imperio colonial del mundo, con territorios en América, Asia y África.</p>
+      </div>
+      <div class="card">
+        <h3>⚔️ Guerra Civil</h3>
+        <p>1936–1939. Conflicto devastador entre republicanos y nacionalistas que marcó el siglo XX español.</p>
+      </div>
+      <div class="card">
+        <h3>🕊️ Transición Democrática</h3>
+        <p>Tras la muerte de Franco en 1975, España pasó a ser una monarquía parlamentaria y democrática.</p>
+      </div>
+      <div class="card">
+        <h3>🇪🇺 Unión Europea</h3>
+        <p>España ingresó a la UE en 1986, consolidando su modernización económica y política.</p>
+      </div>
+    </div>
+
+    <div class="img-wrap">
+      <img src="alhambra.jpg" alt="La Alhambra de Granada">
+    </div>
+    <p class="img-caption">La Alhambra de Granada — símbolo del legado árabe en España</p>
+    <a class="boton" href="#cultura">Ver cultura ↓</a>
+  </section>
+
+  <!-- CULTURA -->
+  <section id="cultura">
+    <span class="section-label">Tradiciones y arte</span>
+    <h2>Cultura Española</h2>
+    <p>La cultura española es una mezcla vibrante de tradiciones regionales, arte universal y gastronomía reconocida en todo el mundo. Cada región tiene su propio idioma, fiestas y costumbres: desde el flamenco andaluz hasta las fiestas de la Mercè en Cataluña.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>💃 Flamenco</h3>
+        <p>Arte declarado Patrimonio Inmaterial de la Humanidad por la UNESCO. Combina cante, baile y guitarra en una expresión de profunda emoción.</p>
+      </div>
+      <div class="card">
+        <h3>🎨 Arte y Pintura</h3>
+        <p>España dio al mundo a genios como Velázquez, Goya, Dalí y Picasso. El Museo del Prado en Madrid es uno de los más importantes del planeta.</p>
+      </div>
+      <div class="card">
+        <h3>🍷 Gastronomía</h3>
+        <p>La paella, las tapas, el jamón ibérico y la tortilla española son íconos culinarios mundiales. España tiene más de 20 restaurantes con estrellas Michelin.</p>
+      </div>
+      <div class="card">
+        <h3>🎉 Festividades</h3>
+        <p>La Tomatina, los Sanfermines, la Feria de Abril y Las Fallas son celebraciones que atraen a millones de visitantes cada año.</p>
+      </div>
+    </div>
+
+    <div class="img-wrap">
+      <img src="sagrada.jpg" alt="Sagrada Familia, Barcelona">
+    </div>
+    <p class="img-caption">La Sagrada Família de Antoni Gaudí — Barcelona, obra maestra del modernismo catalán</p>
+    <a class="boton" href="#futbol">Ver fútbol ↓</a>
+  </section>
+
+  <!-- FÚTBOL -->
+  <section id="futbol">
+    <span class="section-label">El deporte rey</span>
+    <h2>Fútbol Español</h2>
+    <p>España es una de las naciones más exitosas en la historia del fútbol. La selección española conquistó el mundo entre 2008 y 2012 con un estilo de juego único basado en la posesión y el toque corto, conocido como <strong>La Roja</strong>.</p>
+    <p>La <strong>Liga EA Sports</strong> (La Liga) es considerada una de las mejores ligas del mundo, con clubes históricos como el Real Madrid y el FC Barcelona.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>🏆 Palmarés Nacional</h3>
+        <p>Campeones del Mundo (2010), Campeones de Europa (1964, 2008, 2012, 2024) y Campeones de la Nations League (2021, 2023).</p>
+      </div>
+      <div class="card">
+        <h3>⚽ Los Grandes Clubes</h3>
+        <p>Real Madrid (14 Champions League), FC Barcelona, Atlético de Madrid, Sevilla y Athletic Club son los más exitosos a nivel europeo.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:25px; font-weight:600; color: var(--carbon);">Títulos internacionales de España</p>
+
+    <div class="stat">
+      <div class="stat-label"><span>Eurocopas</span><span>4</span></div>
+      <div class="stat-bar"><div class="stat-fill" style="width:80%"></div></div>
+    </div>
+    <div class="stat">
+      <div class="stat-label"><span>Mundiales</span><span>1</span></div>
+      <div class="stat-bar"><div class="stat-fill" style="width:25%"></div></div>
+    </div>
+    <div class="stat">
+      <div class="stat-label"><span>Nations League</span><span>2</span></div>
+      <div class="stat-bar"><div class="stat-fill" style="width:50%"></div></div>
+    </div>
+    <div class="stat">
+      <div class="stat-label"><span>Champions (Real Madrid)</span><span>14</span></div>
+      <div class="stat-bar"><div class="stat-fill" style="width:95%"></div></div>
+    </div>
+
+    <div class="img-wrap" style="margin-top:25px;">
+      <img src="copa.jpg" alt="Copa del Mundo 2010">
+    </div>
+    <p class="img-caption">España, Campeona del Mundo en Sudáfrica 2010</p>
+    <a class="boton" href="#video">Ver video ↓</a>
+  </section>
+
+  <!-- VIDEO -->
+  <section id="video">
+    <span class="section-label">Multimedia</span>
+    <h2>Video sobre España</h2>
+    <p>Descubre España a través de este documental visual: sus paisajes, ciudades, playas, montañas y la magia de su gente.</p>
+    <video controls width="100%" style="border-radius:4px;">
+      <source src="video.mp4" type="video/mp4">
+    </video>
+    <p class="img-caption">España en imágenes — Paisajes, ciudades y cultura</p>
+    <a class="boton" href="#inicio">Volver al inicio ↑</a>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>🇪🇸 <span>ESPAÑA</span> — Historia, Cultura y Fútbol</p>
+  <p style="margin-top:10px;">Página educativa · Contenido sin fines comerciales</p>
+</footer>
+
+
+<script>
+// ── Reveal secciones al hacer scroll ──
+const sections = document.querySelectorAll('section');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+sections.forEach(s => observer.observe(s));
+
+// ── Animar barras de estadísticas ──
+const statFills = document.querySelectorAll('.stat-fill');
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = el.style.width;
+      el.style.width = '0';
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        el.style.transition = 'width 1.4s cubic-bezier(.4,0,.2,1)';
+        el.style.width = target;
+      }));
+      statObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+statFills.forEach(f => statObserver.observe(f));
+
+// ── Cards con animación escalonada ──
+const cards = document.querySelectorAll('.card');
+const cardObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }, i * 120);
+      cardObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+cards.forEach(card => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(22px)';
+  card.style.transition = 'opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease';
+  cardObserver.observe(card);
+});
+
+// ── QA con entrada escalonada ──
+const qaItems = document.querySelectorAll('.qa');
+const qaObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateX(0)';
+      }, i * 150);
+      qaObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+qaItems.forEach(qa => {
+  qa.style.opacity = '0';
+  qa.style.transform = 'translateX(-20px)';
+  qa.style.transition = 'opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease';
+  qaObserver.observe(qa);
+});
+</script>
+</body>
+</html>
